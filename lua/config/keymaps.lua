@@ -12,6 +12,9 @@ map('n', '<M-j>', '<C-w>j', { desc = 'Move to lower split' })
 map('n', '<M-k>', '<C-w>k', { desc = 'Move to upper split' })
 map('n', '<M-l>', '<C-w>l', { desc = 'Move to right split' })
 
+-- Stupid shift enter behavior fix
+map('n', '<S-CR>', '<CR>', { desc = 'Fix ass shift+enter behavior' })
+
 -- Flyer
 map('n', '<leader>e', function() require('fyler').toggle { kind = 'split_left_most' } end, { desc = 'Fyler.nvim - Open' })
 
