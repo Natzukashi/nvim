@@ -16,7 +16,7 @@ map('n', '<M-l>', '<C-w>l', { desc = 'Move to right split' })
 map('n', '<S-CR>', '<CR>', { desc = 'Fix ass shift+enter behavior' })
 
 -- Flyer
-map('n', '<leader>e', function() require('fyler').toggle { kind = 'split_left_most' } end, { desc = 'Fyler.nvim - Open' })
+map('n', '<leader>e', function() require('fyler').toggle { kind = 'split_right_most' } end, { desc = 'Fyler.nvim - Open' })
 
 -- Undotree
 map('n', '<leader>u', vim.cmd.UndotreeToggle, { desc = 'Toggle Undotree' })
