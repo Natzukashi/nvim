@@ -33,32 +33,6 @@ return {
                 })
             end
 
-            -- keymaps
-            local function btn(key, label, cmd)
-                local b = dashboard.button(key, label, cmd)
-                b.opts.position = 'center'
-                b.opts.width = 40
-                b.opts.align_shortcut = 'right'
-                b.opts.hl_shortcut = 'DashKey'
-                return b
-            end
-
-            local buttons = {
-                type = 'group',
-                val = {
-                    btn('f', '󰈞  Find files', '<cmd>Telescope find_files<CR>'),
-                    { type = 'padding', val = 1 },
-                    btn('r', '󰄉  Recent files', '<cmd>Telescope oldfiles<CR>'),
-                    { type = 'padding', val = 1 },
-                    btn('g', '󰊄  Live grep', '<cmd>Telescope live_grep<CR>'),
-                    { type = 'padding', val = 1 },
-                    btn('SPC e', '󰙅  Explorer', '<cmd>lua require("fyler").toggle({ kind = "split_left_most" })<CR>'),
-                    { type = 'padding', val = 1 },
-                    btn('SPC q', '󰗼  Quit', '<cmd>q<CR>'),
-                },
-                opts = { spacing = 0 },
-            }
-
             local footer = {
                 type = 'text',
                 val = '',
