@@ -9,10 +9,8 @@ return {
                 styles = {
                     sidebars = 'transparent',
                     floats = 'transparent',
-                    comments = { italic = true },
-                    keywords = { italic = true },
-                    functions = { italic = true },
-                    variables = { italic = true },
+                    keywords = { bold = true },
+                    functions = { bold = true },
                 },
             }
             vim.cmd.colorscheme 'tokyonight'
