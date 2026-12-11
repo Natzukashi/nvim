@@ -15,6 +15,14 @@ map('n', '<M-l>', '<C-w>l', { desc = 'Move to right split' })
 -- Stupid shift enter behavior fix
 map('n', '<S-CR>', '<CR>', { desc = 'Fix ass shift+enter behavior' })
 
+-- Conform (formatters)
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+  require("conform").format({
+    lsp_format = "fallback",
+    async = true,
+  })
+end, { desc = "Format buffer or selection" })
+
 -- Flyer
 map('n', '<leader>e', function() require('fyler').toggle { kind = 'split_right_most' } end, { desc = 'Open file manager' })
 

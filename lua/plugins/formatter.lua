@@ -5,9 +5,5 @@ return {
             lua = { 'stylua' },
             python = { 'black' },
         },
-        format_on_save = {
-            timeout = 500,
-            lsp_format = 'fallback',
-        },
     },
 }
