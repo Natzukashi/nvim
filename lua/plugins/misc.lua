@@ -11,15 +11,15 @@ return {
             },
             sections = {
                 lualine_b = { 'branch', 'diff', 'diagnostics' },
-                lualine_x = {
-                    {
-                        require('noice').api.status.mode.get,
-                        cond = require('noice').api.status.mode.has,
-                        color = { fg = '#ff9e64' },
-                    },
-                },
+                -- lualine_x = {
+                --     {
+                --         require('noice').api.status.mode.get,
+                --         cond = require('noice').api.status.mode.has,
+                --         color = { fg = '#ff9e64' },
+                --     },
+                -- },
                 lualine_z = {
-                    function() return ' ' .. os.date '%H:%M' end,
+                    function() return '  ' .. os.date '%H:%M' end,
                 },
             },
         },
@@ -59,5 +59,17 @@ return {
                 flavor = 'accent',
             },
         },
+    },
+    {
+        'kylechui/nvim-surround',
+        version = '^4.0.0', -- Use for stability; omit to use `main` branch for the latest features
+        event = 'VeryLazy',
+        dependencies =  'nvim-treesitter/nvim-treesitter-textobjects',
+        -- Optional: See `:h nvim-surround.configuration` and `:h nvimsurround.setup` for details
+        -- config = function()
+        --     require("nvim-surround").setup({
+        --         -- Put your configuration here
+        --     })
+        -- end
     },
 }

@@ -1,29 +1,21 @@
 return {
     {
-        'folke/tokyonight.nvim',
-        lazy = false,
-        priority = 1000,
-        config = function()
-            require('tokyonight').setup {
+        'vague-theme/vague.nvim',
+        config = function ()
+            require("vague").setup({
                 transparent = true,
-                styles = {
-                    sidebars = 'transparent',
-                    floats = 'transparent',
-                    keywords = { bold = true },
-                    functions = { bold = true },
-                },
-            }
-            vim.cmd.colorscheme 'tokyonight'
-        end,
+            })
+            vim.cmd.colorscheme("vague")
+        end
     },
-
-    {
-        'xiyaowong/transparent.nvim',
-        lazy = false,
-        config = function()
-            require('transparent').setup()
-            require('transparent').clear_prefix 'lualine_c'
-            require('transparent').clear_prefix 'lualine_x'
-        end,
-    },
+    -- {
+    --
+    --     'xiyaowong/transparent.nvim',
+    --     lazy = false,
+    --     config = function()
+    --         require('transparent').setup()
+    --         require('transparent').clear_prefix 'lualine_c'
+    --         require('transparent').clear_prefix 'lualine_x'
+    --     end,
+    -- },
 }
