@@ -41,9 +41,6 @@ map('n', '<leader>rc', ':RunClose<CR>', { desc = 'Close runner' })
 map('n', '<leader>crf', ':CRFiletype<CR>', { desc = 'Edit filetype config' })
 map('n', '<leader>crp', ':CRProjects<CR>', { desc = 'Edit projects config' })
 
--- Homepage
-map('n', '<leader>h', '<cmd>Alpha<CR>', { desc = 'Home (dashboard)' })
-
 -- betterTerm.nvim
 map({ 'n', 't' }, '<C-;>', function() require('betterTerm').open() end, { desc = 'Toggle terminal' })
 map('n', '<leader>tt', function() require('betterTerm').select() end, { desc = 'Select terminal' })
