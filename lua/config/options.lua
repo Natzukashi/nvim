@@ -41,18 +41,23 @@ vim.lsp.config('lua_ls', {
 vim.diagnostic.config { virtual_text = false }
 
 -- Show diagnostics automatically in a floating window when hovering over an issue
-vim.api.nvim_create_autocmd("CursorHold", {
-  callback = function()
-    local opts = {
-      focusable = false,
-      close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
-      border = "rounded",
-      source = "always",
-      prefix = " ",
-      scope = "cursor",
-    }
-    vim.diagnostic.open_float(nil, opts)
-  end,
+vim.api.nvim_create_autocmd('CursorHold', {
+    callback = function()
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+            local cfg = vim.api.nvim_win_get_config(win)
+            if cfg.relative ~= '' and cfg.focusable then return end
+        end
+
+        local opts = {
+            focusable = false,
+            close_events = { 'BufLeave', 'CursorMoved', 'InsertEnter', 'FocusLost' },
+            border = 'rounded',
+            source = true,
+            prefix = ' ',
+            scope = 'cursor',
+        }
+        vim.diagnostic.open_float(nil, opts)
+    end,
 })
 
 -- Reduce the delay before CursorHold triggers (default is 4000ms)

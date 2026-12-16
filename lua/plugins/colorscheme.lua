@@ -1,23 +1,22 @@
 return {
     {
-        'vague-theme/vague.nvim',
+        'sainnhe/gruvbox-material',
         lazy = false,
         priority = 1000,
-        config = function ()
-            require("vague").setup({
-                transparent = true,
-            })
-            vim.cmd.colorscheme("vague")
-        end
+        config = function()
+            vim.g.gruvbox_material_foreground = "original"
+            vim.g.gruvbox_material_enable_italic = true
+            vim.g.gruvbox_material_transparent_background = 2
+            vim.cmd.colorscheme 'gruvbox-material'
+        end,
     },
     -- {
-    --
     --     'xiyaowong/transparent.nvim',
     --     lazy = false,
     --     config = function()
     --         require('transparent').setup()
-    --         require('transparent').clear_prefix 'lualine_c'
-    --         require('transparent').clear_prefix 'lualine_x'
+    --         -- require('transparent').clear_prefix 'lualine_c'
+    --         -- require('transparent').clear_prefix 'lualine_x'
     --     end,
     -- },
 }
