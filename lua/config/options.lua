@@ -15,8 +15,6 @@ vim.opt.showmode = false
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 -- use :help "commandname" to get help
 
-vim.g.netrw_winsize = 25
-
 -- highlight on yank
 vim.api.nvim_create_autocmd('TextYankPost', {
     callback = function() vim.highlight.on_yank() end,

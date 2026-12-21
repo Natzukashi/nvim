@@ -24,7 +24,7 @@ vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 end, { desc = "Format buffer or selection" })
 
 -- Explorer
-map('n', '<leader>e', '<cmd>Lexplore!<CR>', { desc = 'Toggle netrw' })
+map('n', '<leader>e', '<cmd>Explore<CR>', { desc = 'Toggle netrw' })
 -- Undotree
 map('n', '<leader>u', vim.cmd.UndotreeToggle, { desc = 'Toggle Undotree' })
 
