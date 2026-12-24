@@ -63,9 +63,9 @@ vim.api.nvim_create_autocmd('CursorHold', {
 -- Reduce the delay before CursorHold triggers (default is 4000ms)
 vim.opt.updatetime = 300
 -- inlay hints for type
--- vim.api.nvim_create_autocmd('LspAttach', {
---     callback = function(args)
---         local client = vim.lsp.get_client_by_id(args.data.client_id)
---         if client and client:supports_method 'textDocument/inlayHint' then vim.lsp.inlay_hint.enable(true, { bufnr = args.buf }) end
---     end,
--- })
+vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client and client:supports_method 'textDocument/inlayHint' then vim.lsp.inlay_hint.enable(true, { bufnr = args.buf }) end
+    end,
+})
