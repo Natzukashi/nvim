@@ -1,11 +1,11 @@
 return {
     {
-        "neovim/nvim-lspconfig",
+        'neovim/nvim-lspconfig',
         config = function()
-            vim.lsp.config("lua_ls", {
+            vim.lsp.config('lua_ls', {
                 settings = {
                     Lua = {
-                        runtime = { version = "LuaJIT" },
+                        runtime = { version = 'LuaJIT' },
                         workspace = {
                             checkThirdParty = false,
                             library = { vim.env.RUNTIME },
@@ -14,13 +14,10 @@ return {
                 },
             })
 
-            vim.lsp.enable({ "lua_ls", "basedpyright", "clangd" })
+            vim.lsp.enable { 'lua_ls', 'basedpyright', 'clangd' }
 
-            vim.api.nvim_create_autocmd("LspAttach", {
-                callback = function(args)
-                    vim.keymap.set("n", "gd", vim.lsp.buf.definition,
-                    { buffer = args.buf, desc = "Go to definition" })
-                end,
+            vim.api.nvim_create_autocmd('LspAttach', {
+                callback = function(args) vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = args.buf, desc = 'Go to definition' }) end,
             })
         end,
     },

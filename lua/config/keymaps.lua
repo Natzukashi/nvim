@@ -16,15 +16,31 @@ map('n', '<M-l>', '<C-w>l', { desc = 'Move to right split' })
 map('n', '<S-CR>', '<CR>', { desc = 'Fix ass shift+enter behavior' })
 
 -- Conform (formatters)
-vim.keymap.set({ "n", "v" }, "<leader>cf", function()
-  require("conform").format({
-    lsp_format = "fallback",
-    async = true,
-  })
-end, { desc = "Format buffer or selection" })
+vim.keymap.set(
+    { 'n', 'v' },
+    '<leader>cf',
+    function()
+        require('conform').format {
+            lsp_format = 'fallback',
+            async = true,
+        }
+    end,
+    { desc = 'Format buffer or selection' }
+)
+
+
 
 -- Explorer
-map('n', '<leader>e', '<cmd>Explore<CR>', { desc = 'Toggle netrw' })
+map('n', '<leader>e', function()
+    if vim.bo.filetype == 'oil' then
+        require('oil').close()
+    else
+        require('oil').open()
+    end
+end, { desc = 'Toggle Oil' })
+
+
+
 -- Undotree
 map('n', '<leader>u', vim.cmd.UndotreeToggle, { desc = 'Toggle Undotree' })
 
