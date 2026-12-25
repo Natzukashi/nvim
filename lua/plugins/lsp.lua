@@ -1,15 +1,28 @@
 return {
     {
-        'neovim/nvim-lspconfig',
-        local servers = {
-            "lua_ls",
-            "basedpyright",
-            "clangd",
-        }
+        "neovim/nvim-lspconfig",
+        config = function()
+            vim.lsp.config("lua_ls", {
+                settings = {
+                    Lua = {
+                        runtime = { version = "LuaJIT" },
+                        workspace = {
+                            checkThirdParty = false,
+                            library = { vim.env.RUNTIME },
+                        },
+                    },
+                },
+            })
 
-        for _,server in ipairs(servers) do
+            vim.lsp.enable({ "lua_ls", "basedpyright", "clangd" })
 
-        end
+            vim.api.nvim_create_autocmd("LspAttach", {
+                callback = function(args)
+                    vim.keymap.set("n", "gd", vim.lsp.buf.definition,
+                    { buffer = args.buf, desc = "Go to definition" })
+                end,
+            })
+        end,
     },
     {
         'L3MON4D3/LuaSnip',
