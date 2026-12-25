@@ -14,4 +14,8 @@ return {
       },
     },
   },
+
+    {
+        "folke/noice.nvim",
+    }
 }
