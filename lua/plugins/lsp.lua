@@ -1,14 +1,15 @@
 return {
     {
         'neovim/nvim-lspconfig',
-    },
-    {
-        'mason-org/mason.nvim',
-        opts = {},
-    },
-    {
-        'mason-org/mason-lspconfig.nvim',
-        opts = {},
+        local servers = {
+            "lua_ls",
+            "basedpyright",
+            "clangd",
+        }
+
+        for _,server in ipairs(servers) do
+
+        end
     },
     {
         'L3MON4D3/LuaSnip',
