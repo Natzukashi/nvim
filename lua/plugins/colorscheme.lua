@@ -1,6 +1,8 @@
 return {
     {
         'folke/tokyonight.nvim',
+        lazy = false,
+        priority = 1000,
         config = function()
             require("tokyonight").setup({
                 transparent = true,
@@ -8,8 +10,8 @@ return {
                     floats = "transparent",
                     sidebars = "transparent",
                 },
-                vim.cmd.colorscheme("tokyonight")
             })
+            vim.cmd.colorscheme("tokyonight")
         end
     },
     {
