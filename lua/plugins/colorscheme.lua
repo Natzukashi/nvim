@@ -1,25 +1,27 @@
 return {
-  {
-    "folke/tokyonight.nvim",
-    config = function()
-      require("tokyonight").setup({
-        transparent = true,
-        styles = {
-          sidebars = "transparent",
-          floats = "transparent",
-        },
-      })
-      vim.cmd.colorscheme("tokyonight")
-    end,
-  },
+    {
+        'vague-theme/vague.nvim',
+        opts = {
+            transparent = false,
+            bold = true,
+            italic = false,
+        }
+    },
 
-  {
-    "xiyaowong/transparent.nvim",
-    lazy = false,
-    config = function()
-      require("transparent").setup()
-      require("transparent").clear_prefix("lualine_c")
-      require("transparent").clear_prefix("lualine_x")
-    end,
-  },
+    {
+        'LazyVim/LazyVim',
+        opts = {
+            colorscheme = "vague",
+        },
+    },
+
+  -- {
+  --   "xiyaowong/transparent.nvim",
+  --   lazy = false,
+  --   config = function()
+  --     require("transparent").setup()
+  --     require("transparent").clear_prefix("lualine_c")
+  --     require("transparent").clear_prefix("lualine_x")
+  --   end,
+  -- },
 }

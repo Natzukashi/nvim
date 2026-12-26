@@ -25,6 +25,12 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     callback = function() vim.highlight.on_yank() end,
 })
 
+-- rounded border for shift k
+vim.keymap.set("n", "K", function()
+  vim.lsp.buf.hover({ border = "rounded" })
+end, { desc = "Hover" })
+
+
 -- lsp fixes...
 vim.lsp.config('lua_ls', {
     settings = {
