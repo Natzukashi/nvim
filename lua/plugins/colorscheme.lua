@@ -1,17 +1,13 @@
 return {
     {
-        'folke/tokyonight.nvim',
-        lazy = false,
-        priority = 1000,
+        'vague-theme/vague.nvim',
         config = function()
-            require("tokyonight").setup({
+            require('vague').setup({
                 transparent = true,
-                styles = {
-                    floats = "transparent",
-                    sidebars = "transparent",
-                },
+                bold = true,
+                italic = false,
             })
-            vim.cmd.colorscheme("tokyonight")
+            vim.cmd.colorscheme ('vague')
         end
     },
     {

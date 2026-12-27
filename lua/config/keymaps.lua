@@ -28,18 +28,18 @@ vim.keymap.set(
     { desc = 'Format buffer or selection' }
 )
 
-
-
 -- Explorer
-map('n', '<leader>e', function()
-    if vim.bo.filetype == 'oil' then
-        require('oil').close()
-    else
-        require('oil').open()
-    end
-end, { desc = 'Toggle Oil' })
+map('n', '<leader>e', function() Snacks.explorer() end, { desc = 'Snacks Explorer' })
 
+-- Snacks
+map('n', '<leader>ff', function() Snacks.picker.files() end, { desc = 'Find files' })
+map('n', '<leader>fg', function() Snacks.picker.grep() end, { desc = 'Live grep' })
+map('n', '<leader>fb', function() Snacks.picker.buffers() end, { desc = 'Buffers' })
+map('n', '<leader>fh', function() Snacks.picker.help() end, { desc = 'Help tags' })
+map('n', '<leader>fm', function() Snacks.picker.man() end, { desc = 'Man pages' })
+map('n', '<leader>fr', function() Snacks.picker.resume() end, { desc = 'Resume picker' })
 
+map({ 'n', 't' }, '<C-;>', function() Snacks.terminal() end, { desc = 'Toggle Terminal' })
 
 -- Undotree
 map('n', '<leader>u', vim.cmd.UndotreeToggle, { desc = 'Toggle Undotree' })
@@ -55,8 +55,3 @@ map('n', '<leader>rp', ':RunProject<CR>', { desc = 'Run project' })
 map('n', '<leader>rc', ':RunClose<CR>', { desc = 'Close runner' })
 map('n', '<leader>crf', ':CRFiletype<CR>', { desc = 'Edit filetype config' })
 map('n', '<leader>crp', ':CRProjects<CR>', { desc = 'Edit projects config' })
-
--- betterTerm.nvim
-map({ 'n', 't' }, '<C-;>', function() require('betterTerm').open() end, { desc = 'Toggle terminal' })
-map('n', '<leader>tt', function() require('betterTerm').select() end, { desc = 'Select terminal' })
-map('t', '<Esc><Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
