@@ -1,18 +1,14 @@
 return {
-    -- Auto-close brackets, quotes, and pairs
     {
-        'windwp/nvim-autopairs',
-        event = 'InsertEnter',
-        opts = {
-            check_ts = true, -- Use Treesitter to avoid pairing inside strings/comments
-        },
+        'nvim-mini/mini.pairs',
+        event = 'VeryLazy',
+        opts = {},
     },
 
-    -- Add, change, and delete surrounding pairs (ys, cs, ds)
+    -- Add, change, and delete surrounding pairs
     {
-        'kylechui/nvim-surround',
-        version = '*', -- Use stable releases
+        'nvim-mini/mini.surround',
         event = 'VeryLazy',
-        opts = {}, -- Empty table loads default keymaps (ys, cs, ds, S in visual mode)
+        opts = function() return { mappings = require('config.keymaps').surround } end,
     },
 }
